@@ -14,6 +14,7 @@
   * [Make](./jp/Make.md)
   * [Microsoft Power Automate](./jp/MSPowerAutomate.md)
   * [Pipedream](./jp/Pipedream.md)
+  * [viaSocket](./jp/viaSocket.md)
 * [tcmd CLIツール](./jp/tcmdCLI.md)
 * [コンピューターの共有](./jp/ComputerSharing.md)
 * API

@@ -20,6 +20,7 @@
   * [Make](./Make.md)
   * [Microsoft Power Automate](./MSPowerAutomate.md)
   * [Pipedream](./Pipedream.md)
+  * [viaSocket](./viaSocket.md)
 * [tcmd cli tool](./tcmdCLI.md)
 * [Computer Sharing](./ComputerSharing.md)
 * API
