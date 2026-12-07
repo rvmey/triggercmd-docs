@@ -56,10 +56,7 @@ beschriebenen Tools bereit.
 
 ## Was der Assistent nach der Verbindung tun kann
 
-Sobald die Verbindung steht, erhält der Assistent Zugriff auf Tools, die auf
-Ihr TRIGGERcmd-Konto beschränkt sind — er kann jeden Computer und jeden Befehl
-sehen, den Sie haben, und sie in Ihrem Namen auslösen. Es gibt drei Arten von
-Tools:
+Sobald die Verbindung steht, erhält der Assistent Zugriff auf Tools, die auf Ihr TRIGGERcmd-Konto beschränkt sind — er kann jeden Computer und jeden Befehl sehen, den Sie haben, sie in Ihrem Namen auslösen und ihre Ergebnisse lesen. Es gibt vier Arten von Tools:
 
 ### `list_commands`
 
@@ -88,6 +85,7 @@ Der Assistent füllt aus:
 - `command` — der Name des auszuführenden Befehls
 - `parameters` *(optional)* — zusätzlicher Text, der mitgegeben wird, für
   Befehle, die Parameter akzeptieren
+- `timeoutSeconds` *(optional)* — wie lange auf die Ausgabe des Befehls gewartet wird (siehe „Ergebnisse zurückerhalten“ unten)
 
 Sie werden dies typischerweise verwendet sehen, wenn Sie den Assistenten
 bitten, etwas namentlich auszuführen, z. B. „Führe 'Gute Nacht' auf meinem
@@ -119,7 +117,27 @@ klaren, spezifischen Beschreibung erhält, hilft das dem Assistenten:
 Wenn der Befehl außerdem **Allow Params** aktiviert hat, akzeptiert sein
 dynamisches Tool einen optionalen `parameters`-Wert, genau wie `run_command`.
 Ist Allow Params deaktiviert, nimmt das dynamische Tool keine Eingabe entgegen
-— es führt den Befehl einfach aus.
+— es führt den Befehl einfach aus. In beiden Fällen akzeptiert es ein optionales `timeoutSeconds`, wie `run_command`.
+
+### `get_run_result`
+
+Ruft das Ergebnis eines Befehls ab, der noch lief, als der Assistent ihn ausgeführt hat. Der Assistent übergibt die `runId`, die er beim Ausführen des Befehls zurückbekommen hat, und kann mit `timeoutSeconds` bis zu 55 Sekunden auf das Ergebnis warten. Es teilt dem Assistenten mit, ob der Befehl fertig ist, und wenn ja, seine Ausgabe.
+
+---
+
+## Ergebnisse zurückerhalten
+
+Wenn bei einem Befehl **Return Output** aktiviert ist (oder er {{result}} in seiner **Voice/MCP Reply** verwendet), wartet das Ausführen, bis der Befehl fertig ist, und gibt dem Assistenten sein Ergebnis:
+
+- was der Befehl ausgegeben hat (stdout)
+- was er auf stderr ausgegeben hat, falls etwas, damit der Assistent Warnungen und Fehler sehen kann
+- seinen Exit-Code, falls er fehlgeschlagen ist
+
+Unter [Die Ausgabe eines Befehls erhalten](./Commands.md) steht, wie Sie Return Output aktivieren.
+
+Standardmäßig wartet der Assistent bis zu 15 Sekunden. Mit `timeoutSeconds` kann er länger warten, bis zu 55 Sekunden, oder 0 angeben, um gar nicht zu warten. Ist der Befehl nicht rechtzeitig fertig, läuft er weiter, und der Assistent erhält eine `runId`, die er später an `get_run_result` übergeben kann. So hält ein lang laufender Befehl das Gespräch nicht auf.
+
+Andere Befehle warten nicht: Der Assistent erfährt, dass der Befehl gesendet wurde, und erhält eine `runId`, mit der er prüfen kann, ob Ihr Computer ihn gestartet hat.
 
 ---
 
@@ -136,7 +154,8 @@ erscheinen:
    den Plex-Server neu".
 3. *(Optional)* Aktivieren Sie **Allow Params**, wenn der Befehl Text als
    Befehlsparameter vom Assistenten entgegennehmen soll.
-4. Speichern Sie und lassen Sie den Agenten synchronisieren. Ihre
+4. *(Optional)* Aktivieren Sie **Return Output**, wenn der Assistent sehen soll, was der Befehl ausgibt.
+5. Speichern Sie und lassen Sie den Agenten synchronisieren. Ihre
    TRIGGERcmd-Befehlsliste zeigt ein 🔧-Symbol neben jedem Befehl an, der eine
    MCP-Tool-Beschreibung hat.
 

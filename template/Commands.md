@@ -11,7 +11,8 @@ The easiest way to add or edit commands is with the GUI Command Editor shown bel
 | Off Command | The command that will run when triggered with "off" as the parameter (requires Allow Parameters to be true) |
 | Ground | foreground or background agent |
 | Voice | What you'll say to Alexa or Google Assistant |
-| Voice/MCP Reply | The old conversational Alexa skills say this back to you, and MCP will receive the result if you have {{result}} in this field |
+| Voice/MCP Reply | The old conversational Alexa skills say this back to you, and MCP receives the result if you have {{result}} in this field or turn on Return Output |
+| Return Output | If true, the agent sends the command's output back when it finishes, so AI assistants can read it — see **Getting a command's output** below |
 | MCP Tools Description | Tells the AI assistant what this command does and how to use its parameters — see [MCP Server](./MCPServer.md) |
 | Allow Parameters | Whether to allow parameters |
 | Quote Parameters | If true, parameters are wrapped in quotes so they are passed as one string instead of multiple parameters |
@@ -32,6 +33,46 @@ The **Voice/MCP Reply** field is used by the old "conversational" Alexa skills a
 
 The "[TRIGGERcmd Smart Home](https://www.amazon.com/gp/product/B07P1MMFRP)" skill/action does **not** use the **Voice/MCP Reply** field.  
 
-The **Voice/MCP Reply** field can include the {{trigger}}, {{computer}}, and [{{result}}](https://www.triggercmd.com/forum/topic/422/have-alexa-or-google-assistant-say-the-result-of-a-command) placeholders.  The {{result}} placeholder is where Alexa says the result of your command, and where MCP receives the result of your command.
+The **Voice/MCP Reply** field can include the {{trigger}}, {{computer}}, and [{{result}}](https://www.triggercmd.com/forum/topic/422/have-alexa-or-google-assistant-say-the-result-of-a-command) placeholders.  The {{result}} placeholder is where Alexa says the result of your command, and where MCP receives the result of your command.  The result comes from **Return Output** or from the SendResult script, both described below.
 
 For added security, your commands are **not** stored in the cloud.  They are only stored on your computer in a file called commands.json.  You can find it in your .TRIGGERcmdData folder in your user's home folder.  You might want to back it up in case your hard drive dies.  
+
+## Getting a command's output
+
+There are two ways to send a command's result back to TRIGGERcmd, so an AI assistant using [MCP](./MCPServer.md) can read it, or Alexa can say it with {{result}}.
+
+### Return Output
+
+Set **Return Output** to true, and the agent sends back what the command prints when it finishes.  You don't need to change your script.  This needs agent version 1.0.65 or newer.
+
+* What the command prints to standard output (stdout) is the result.  If it prints more than 16 KB, the last 16 KB is sent.
+* What it prints to standard error (stderr) is sent separately, so the AI assistant can see warnings and errors.  The last 8 KB is sent.  Alexa's {{result}} only uses stdout.
+* The command's exit code is sent too.
+
+In commands.json, this is the `"returnOutput": "true"` field.
+
+### The SendResult script
+
+To send a specific value as the result instead, call the SendResult script at the end of your script.  The agent puts it in your .TRIGGERcmdData folder.
+
+Windows:
+```
+%USERPROFILE%\.TRIGGERcmdData\SendResult.bat "This is the result of my command."
+```
+
+Mac and Linux:
+```
+sh ~/.TRIGGERcmdData/sendresult.sh "This is the result of my command."
+```
+
+The agent only copies the SendResult script into your .TRIGGERcmdData folder if it isn't there yet.  If your copy came with an older agent, it still works, but it doesn't send the run ID, so if the same command runs more than once at the same time, a result can go to the wrong run.  To get the new script, delete your copy and restart the agent.
+
+### Environment variables
+
+The agent sets these environment variables for every command it runs:
+
+| Variable | Value |
+| --- | ----------- |
+| TCMD_COMPUTER_ID | The ID of your computer |
+| TCMD_COMMAND_ID | The ID of the command |
+| TCMD_RUN_ID | The ID of this run of the command, so its result goes back to the request that ran it |

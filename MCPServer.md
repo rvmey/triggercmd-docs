@@ -49,7 +49,7 @@ It runs as a small process on your own computer, signs in with your TRIGGERcmd a
 
 ## What the assistant can do once connected
 
-Once connected, the assistant gets access to tools scoped to your TRIGGERcmd account — it can see every computer and command you have, and trigger them on your behalf. There are three kinds of tools:
+Once connected, the assistant gets access to tools scoped to your TRIGGERcmd account — it can see every computer and command you have, trigger them on your behalf, and read their results. There are four kinds of tools:
 
 ### `list_commands`
 
@@ -74,6 +74,7 @@ The assistant fills in:
 - `computer` — the name of the computer that owns the command
 - `command` — the name of the command to run
 - `parameters` *(optional)* — extra text to pass along, for commands that accept parameters
+- `timeoutSeconds` *(optional)* — how long to wait for the command's output (see "Getting results back" below)
 
 You'll typically see this used when you ask the assistant to run something by name, e.g. "Run 'Good Night' on my Bedroom PC" or "Trigger Roku Play on the Living Room computer."
 
@@ -93,7 +94,27 @@ my work playlist through the office speakers."*
 - how to format any command parameters, and when to use them
 - explain to you, in plain language, what it's about to do before running it
 
-If the command also has **Allow Params** turned on, its dynamic tool accepts an optional `parameters` value, just like `run_command` does. If Allow Params is off, the dynamic tool takes no input — it simply runs the command.
+If the command also has **Allow Params** turned on, its dynamic tool accepts an optional `parameters` value, just like `run_command` does. If Allow Params is off, the dynamic tool takes no input — it simply runs the command. Either way, it accepts an optional `timeoutSeconds`, like `run_command`.
+
+### `get_run_result`
+
+Gets the result of a command that was still running when the assistant ran it. The assistant passes the `runId` it got back from running the command, and can add `timeoutSeconds` to wait up to 55 seconds for the result. It tells the assistant whether the command has finished, and if so, its output.
+
+---
+
+## Getting results back
+
+When a command has **Return Output** turned on (or uses {{result}} in its **Voice/MCP Reply**), running it waits for the command to finish and gives the assistant its result:
+
+- what the command printed (stdout)
+- what it printed to stderr, if anything, so the assistant can see warnings and errors
+- its exit code, if it failed
+
+See [Getting a command's output](./Commands.md) for how to turn on Return Output.
+
+By default, the assistant waits up to 15 seconds. It can ask to wait longer with `timeoutSeconds`, up to 55 seconds, or set it to 0 to not wait at all. If the command hasn't finished in time, it keeps running, and the assistant gets a `runId` it can pass to `get_run_result` to check later. That way a long-running command doesn't hold up the conversation.
+
+Other commands don't wait: the assistant is told the command was sent, and gets a `runId` it can use to check whether your computer started it.
 
 ---
 
@@ -104,7 +125,8 @@ To make a command show up to AI assistants as its own named tool:
 1. Open the command's settings (in your local TRIGGERcmd agent's `commands.json`, or wherever you manage that command).
 2. Fill in **MCP Tool Description** with a short, clear sentence describing what the command does and/or when it should be used — e.g. "Turns off all the lights downstairs" or "Restarts the Plex server."
 3. *(Optional)* Turn on **Allow Params** if the command should accept text as a command parameter from the assistant.
-4. Save and let the agent sync. Your TRIGGERcmd Commands list will show a 🔧 icon next to any command that has an MCP tool description.
+4. *(Optional)* Turn on **Return Output** if the assistant should see what the command prints.
+5. Save and let the agent sync. Your TRIGGERcmd Commands list will show a 🔧 icon next to any command that has an MCP tool description.
 
 The next time an assistant lists your tools, it will see a dedicated tool for that command, described the way you wrote it.
 

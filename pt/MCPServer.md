@@ -56,9 +56,7 @@ descritas abaixo.
 
 ## O que o assistente pode fazer depois de conectado
 
-Depois de conectado, o assistente obtém acesso a ferramentas restritas à sua
-conta do TRIGGERcmd — ele pode ver todos os computadores e comandos que você
-tem, e acioná-los em seu nome. Existem três tipos de ferramentas:
+Depois de conectado, o assistente obtém acesso a ferramentas restritas à sua conta do TRIGGERcmd — ele pode ver todos os computadores e comandos que você tem, acioná-los em seu nome e ler seus resultados. Existem quatro tipos de ferramentas:
 
 ### `list_commands`
 
@@ -87,6 +85,7 @@ O assistente preenche:
 - `command` — o nome do comando a executar
 - `parameters` *(opcional)* — texto extra a passar, para comandos que aceitam
   parâmetros
+- `timeoutSeconds` *(opcional)* — quanto tempo esperar pela saída do comando (veja "Receber os resultados" abaixo)
 
 Você normalmente verá isso sendo usado quando pedir ao assistente para
 executar algo pelo nome, por exemplo, "Execute 'Boa noite' no meu PC do
@@ -118,7 +117,27 @@ descrição clara e específica ajuda o assistente a:
 Se o comando também tiver **Allow Params** ativado, sua ferramenta dinâmica
 aceita um valor `parameters` opcional, assim como o `run_command`. Se Allow
 Params estiver desativado, a ferramenta dinâmica não recebe nenhuma entrada —
-ela simplesmente executa o comando.
+ela simplesmente executa o comando. Em ambos os casos, ela aceita um `timeoutSeconds` opcional, assim como o `run_command`.
+
+### `get_run_result`
+
+Obtém o resultado de um comando que ainda estava em execução quando o assistente o executou. O assistente passa o `runId` que recebeu ao executar o comando, e pode adicionar `timeoutSeconds` para esperar o resultado por até 55 segundos. Ela informa ao assistente se o comando terminou e, se sim, a sua saída.
+
+---
+
+## Receber os resultados
+
+Quando um comando tem **Return Output** ativado (ou usa {{result}} na sua **Voice/MCP Reply**), executá-lo espera o comando terminar e entrega o resultado ao assistente:
+
+- o que o comando imprimiu (stdout)
+- o que imprimiu em stderr, se houver, para que o assistente possa ver avisos e erros
+- o seu código de saída, se falhou
+
+Veja [Obter a saída de um comando](./Commands.md) para saber como ativar o Return Output.
+
+Por padrão, o assistente espera até 15 segundos. Ele pode pedir para esperar mais com `timeoutSeconds`, até 55 segundos, ou defini-lo como 0 para não esperar. Se o comando não terminar a tempo, ele continua em execução, e o assistente recebe um `runId` que pode passar para `get_run_result` para verificar depois. Assim, um comando demorado não trava a conversa.
+
+Os outros comandos não esperam: o assistente é informado de que o comando foi enviado, e recebe um `runId` que pode usar para verificar se o seu computador o iniciou.
 
 ---
 
@@ -134,7 +153,8 @@ ferramenta nomeada:
    todas as luzes do porão" ou "Reinicia o servidor Plex."
 3. *(Opcional)* Ative **Allow Params** se o comando deve aceitar texto como
    parâmetro vindo do assistente.
-4. Salve e deixe o agente sincronizar. Sua lista de Comandos do TRIGGERcmd
+4. *(Opcional)* Ative **Return Output** se o assistente deve ver o que o comando imprime.
+5. Salve e deixe o agente sincronizar. Sua lista de Comandos do TRIGGERcmd
    mostrará um ícone 🔧 ao lado de qualquer comando que tenha uma descrição de
    ferramenta MCP.
 

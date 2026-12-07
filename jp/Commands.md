@@ -17,7 +17,8 @@
 | Off Command | パラメータが「off」の場合に実行されるコマンド（Allow Parametersが有効である必要があります） |
 | Ground | フォアグラウンドまたはバックグラウンドエージェント |
 | Voice | AlexaやGoogle Assistantに話しかける言葉 |
-| Voice/MCP Reply | 旧会話型Alexaスキルがこれを返答し、MCPはこのフィールドに{{result}}がある場合に結果を受信します |
+| Voice/MCP Reply | 旧会話型Alexaスキルがこれを返答し、MCPはこのフィールドに{{result}}がある場合、またはReturn Outputを有効にした場合に結果を受信します |
+| Return Output | 有効にすると、コマンドの終了時にエージェントがその出力を送り返し、AIアシスタントが読めるようになります — 下の **コマンドの出力を受け取る** を参照 |
 | MCP Tools Description | AIアシスタントにこのコマンドの機能とパラメータの使い方を伝えます — [MCPサーバー](./MCPServer.md)を参照 |
 | Allow Parameters | パラメータを許可するかどうか |
 | Quote Parameters | 有効にすると、パラメータが引用符で囲まれ、複数のパラメータではなく1つの文字列として渡されます |
@@ -38,9 +39,49 @@
 
 「[TRIGGERcmd Smart Home](https://www.amazon.com/gp/product/B07P1MMFRP)」スキル/アクションは **Voice/MCP Reply** フィールドを使用しません。
 
-**Voice/MCP Reply** フィールドには {{trigger}}、{{computer}}、および [{{result}}](https://www.triggercmd.com/forum/topic/422/have-alexa-or-google-assistant-say-the-result-of-a-command) プレースホルダーを含めることができます。{{result}} プレースホルダーは、Alexaがコマンドの結果を話す場所であり、MCPがコマンドの結果を受信する場所です。
+**Voice/MCP Reply** フィールドには {{trigger}}、{{computer}}、および [{{result}}](https://www.triggercmd.com/forum/topic/422/have-alexa-or-google-assistant-say-the-result-of-a-command) プレースホルダーを含めることができます。{{result}} プレースホルダーは、Alexaがコマンドの結果を話す場所であり、MCPがコマンドの結果を受信する場所です。結果は **Return Output** または SendResult スクリプトから送られます。どちらも下で説明します。
 
 セキュリティ向上のため、コマンドはクラウドに保存されません。コマンドはコンピューター上の commands.json ファイルにのみ保存されます。ユーザーのホームフォルダー内の .TRIGGERcmdData フォルダーで見つけることができます。ハードディスク故障に備えてバックアップを取ることをおすすめします。
+
+## コマンドの出力を受け取る
+
+コマンドの結果を TRIGGERcmd に送り返す方法は2つあります。送り返すと、[MCP](./MCPServer.md) を使う AI アシスタントがそれを読んだり、Alexa が {{result}} で話したりできます。
+
+### Return Output
+
+**Return Output** を true にすると、コマンドの終了時に、エージェントがコマンドの出力を送り返します。スクリプトを変更する必要はありません。エージェントのバージョン 1.0.65 以降が必要です。
+
+* コマンドが標準出力 (stdout) に出力した内容が結果になります。16 KB を超える場合は、最後の 16 KB が送られます。
+* 標準エラー (stderr) に出力した内容は別に送られるので、AI アシスタントは警告やエラーを確認できます。最後の 8 KB が送られます。Alexa の {{result}} は stdout だけを使います。
+* コマンドの終了コードも送られます。
+
+commands.json では `"returnOutput": "true"` フィールドです。
+
+### SendResult スクリプト
+
+代わりに特定の値を結果として送るには、スクリプトの最後で SendResult スクリプトを呼び出します。エージェントはこれを .TRIGGERcmdData フォルダーに置きます。
+
+Windows：
+```
+%USERPROFILE%\.TRIGGERcmdData\SendResult.bat "これはコマンドの結果です。"
+```
+
+Mac と Linux：
+```
+sh ~/.TRIGGERcmdData/sendresult.sh "これはコマンドの結果です。"
+```
+
+エージェントが SendResult スクリプトを .TRIGGERcmdData フォルダーにコピーするのは、まだそこにない場合だけです。古いエージェントでコピーされたものも動作しますが、実行 ID を送らないため、同じコマンドが同時に複数回実行されると、結果が別の実行に届くことがあります。新しいスクリプトを入手するには、コピーを削除してエージェントを再起動してください。
+
+### 環境変数
+
+エージェントは、実行するすべてのコマンドに次の環境変数を設定します：
+
+| 変数 | 値 |
+| --- | ----------- |
+| TCMD_COMPUTER_ID | コンピューターの ID |
+| TCMD_COMMAND_ID | コマンドの ID |
+| TCMD_RUN_ID | このコマンド実行の ID。結果が、コマンドを実行したリクエストに戻るようにします |
 
 ## コマンドの追加方法
 

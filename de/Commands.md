@@ -11,7 +11,8 @@ Der einfachste Weg, Befehle hinzuzufügen oder zu bearbeiten, ist mit dem GUI-Be
 | Off Command | Der Befehl, der ausgeführt wird, wenn "off" als Parameter übergeben wird (erfordert, dass Allow Parameters aktiviert ist) |
 | Ground | Vordergrund- oder Hintergrund-Agent |
 | Voice | Was Sie zu Alexa oder Google Assistant sagen |
-| Voice/MCP Reply | Die alten konversationellen Alexa-Skills sagen dies zurück, und MCP empfängt das Ergebnis, wenn Sie {{result}} in diesem Feld haben |
+| Voice/MCP Reply | Die alten konversationellen Alexa-Skills sagen dies zurück, und MCP empfängt das Ergebnis, wenn Sie {{result}} in diesem Feld haben oder Return Output aktivieren |
+| Return Output | Wenn aktiviert, sendet der Agent die Ausgabe des Befehls zurück, wenn er fertig ist, damit KI-Assistenten sie lesen können — siehe **Die Ausgabe eines Befehls erhalten** unten |
 | MCP Tools Description | Teilt dem KI-Assistenten mit, was dieser Befehl tut und wie seine Parameter verwendet werden — siehe [MCP-Server](./MCPServer.md) |
 | Allow Parameters | Ob Parameter erlaubt sind |
 | Quote Parameters | Wenn aktiviert, werden Parameter in Anführungszeichen gesetzt, sodass sie als eine einzelne Zeichenkette statt als mehrere Parameter übergeben werden |
@@ -32,6 +33,46 @@ Das Feld **Voice/MCP Reply** wird von den alten "konversationellen" Alexa-Skills
 
 Der "[TRIGGERcmd Smart Home](https://www.amazon.com/gp/product/B07P1MMFRP)" Skill/Aktion verwendet das Feld **Voice/MCP Reply** **nicht**.
 
-Das Feld **Voice/MCP Reply** kann die Platzhalter {{trigger}}, {{computer}} und [{{result}}](https://www.triggercmd.com/forum/topic/422/have-alexa-or-google-assistant-say-the-result-of-a-command) enthalten. Der Platzhalter {{result}} ist der Ort, an dem Alexa das Ergebnis Ihres Befehls sagt, und wo MCP das Ergebnis Ihres Befehls empfängt.
+Das Feld **Voice/MCP Reply** kann die Platzhalter {{trigger}}, {{computer}} und [{{result}}](https://www.triggercmd.com/forum/topic/422/have-alexa-or-google-assistant-say-the-result-of-a-command) enthalten. Der Platzhalter {{result}} ist der Ort, an dem Alexa das Ergebnis Ihres Befehls sagt, und wo MCP das Ergebnis Ihres Befehls empfängt.  Das Ergebnis stammt von **Return Output** oder vom SendResult-Skript, die beide unten beschrieben sind.
 
 Aus Sicherheitsgründen werden Ihre Befehle **nicht** in der Cloud gespeichert. Sie werden nur auf Ihrem Computer in einer Datei namens commands.json gespeichert. Sie finden sie in Ihrem .TRIGGERcmdData-Ordner in Ihrem Benutzer-Home-Ordner. Sie sollten eine Sicherungskopie erstellen, falls Ihre Festplatte ausfällt.
+
+## Die Ausgabe eines Befehls erhalten
+
+Es gibt zwei Möglichkeiten, das Ergebnis eines Befehls an TRIGGERcmd zurückzusenden, damit ein KI-Assistent es über [MCP](./MCPServer.md) lesen oder Alexa es mit {{result}} sagen kann.
+
+### Return Output
+
+Setzen Sie **Return Output** auf true, und der Agent sendet zurück, was der Befehl ausgibt, wenn er fertig ist.  Sie müssen Ihr Skript nicht ändern.  Dafür ist die Agent-Version 1.0.65 oder neuer erforderlich.
+
+* Was der Befehl auf die Standardausgabe (stdout) schreibt, ist das Ergebnis.  Bei mehr als 16 KB werden die letzten 16 KB gesendet.
+* Was er auf die Standardfehlerausgabe (stderr) schreibt, wird separat gesendet, damit der KI-Assistent Warnungen und Fehler sehen kann.  Die letzten 8 KB werden gesendet.  Alexas {{result}} verwendet nur stdout.
+* Der Exit-Code des Befehls wird ebenfalls gesendet.
+
+In commands.json ist das das Feld `"returnOutput": "true"`.
+
+### Das SendResult-Skript
+
+Um stattdessen einen bestimmten Wert als Ergebnis zu senden, rufen Sie am Ende Ihres Skripts das SendResult-Skript auf.  Der Agent legt es in Ihrem .TRIGGERcmdData-Ordner ab.
+
+Windows:
+```
+%USERPROFILE%\.TRIGGERcmdData\SendResult.bat "Dies ist das Ergebnis meines Befehls."
+```
+
+Mac und Linux:
+```
+sh ~/.TRIGGERcmdData/sendresult.sh "Dies ist das Ergebnis meines Befehls."
+```
+
+Der Agent kopiert das SendResult-Skript nur dann in Ihren .TRIGGERcmdData-Ordner, wenn es dort noch nicht vorhanden ist.  Wenn Ihre Kopie von einem älteren Agenten stammt, funktioniert sie weiterhin, sendet aber keine Run-ID.  Wenn derselbe Befehl mehrmals gleichzeitig läuft, kann ein Ergebnis deshalb beim falschen Lauf landen.  Um das neue Skript zu erhalten, löschen Sie Ihre Kopie und starten Sie den Agenten neu.
+
+### Umgebungsvariablen
+
+Der Agent setzt diese Umgebungsvariablen für jeden Befehl, den er ausführt:
+
+| Variable | Wert |
+| --- | ----------- |
+| TCMD_COMPUTER_ID | Die ID Ihres Computers |
+| TCMD_COMMAND_ID | Die ID des Befehls |
+| TCMD_RUN_ID | Die ID dieses Laufs des Befehls, damit sein Ergebnis an die Anfrage zurückgeht, die ihn ausgeführt hat |
