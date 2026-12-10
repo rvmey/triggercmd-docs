@@ -34,6 +34,11 @@ ferramenta de IA abrirá automaticamente uma página de login/autorização do
 TRIGGERcmd. Aprove uma vez e o assistente poderá então ver e executar os
 comandos da sua conta do TRIGGERcmd.
 
+> **Usuários do Claude:** o TRIGGERcmd também está disponível como um
+> conector pronto — basta adicioná-lo em **https://claude.ai/directory/triggercmd**
+> e fazer login com sua conta do TRIGGERcmd. Sem necessidade de URL ou
+> configuração.
+
 > **Usuários do ChatGPT:** o TRIGGERcmd também está disponível como um
 > aplicativo pronto — basta instalá-lo em
 > **https://chatgpt.com/apps/triggercmd/asdk_app_694c84d39cb881918c6d181ae69e33fc**

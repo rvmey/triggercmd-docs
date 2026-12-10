@@ -34,6 +34,11 @@ Der Server unterstützt Standard-OAuth2. Wenn Sie ihn als Connector hinzufügen,
 Autorisierungsseite. Bestätigen Sie diese einmal, und der Assistent kann
 danach die Befehle Ihres TRIGGERcmd-Kontos sehen und ausführen.
 
+> **Claude-Nutzer:** TRIGGERcmd ist auch als fertiger Connector verfügbar —
+> fügen Sie ihn einfach unter **https://claude.ai/directory/triggercmd** hinzu
+> und melden Sie sich mit Ihrem TRIGGERcmd-Konto an. Keine URL oder
+> Einrichtung nötig.
+
 > **ChatGPT-Nutzer:** TRIGGERcmd ist auch als fertige App verfügbar — installieren
 > Sie sie einfach unter
 > **https://chatgpt.com/apps/triggercmd/asdk_app_694c84d39cb881918c6d181ae69e33fc**

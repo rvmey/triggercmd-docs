@@ -31,6 +31,10 @@ tool will open a TRIGGERcmd sign-in/authorize page automatically. Approve it
 once, and the assistant can then see and run the commands on your TRIGGERcmd
 account.
 
+> **Claude users:** TRIGGERcmd is also available as a ready-made connector —
+> just add it from **https://claude.ai/directory/triggercmd** and sign in with
+> your TRIGGERcmd account. No URL or setup required.
+
 > **ChatGPT users:** TRIGGERcmd is also available as a ready-made app — just
 > install it from
 > **https://chatgpt.com/apps/triggercmd/asdk_app_694c84d39cb881918c6d181ae69e33fc**

@@ -31,6 +31,12 @@ AIツールが自動的にTRIGGERcmdのサインイン/認可ページを開き�
 ば、アシスタントはあなたのTRIGGERcmdアカウントのコマンドを参照・実行できる
 ようになります。
 
+> **Claudeをお使いの方へ:** TRIGGERcmdはすぐに使えるコネクタとしても提供
+> されています。
+> **https://claude.ai/directory/triggercmd**
+> から追加し、TRIGGERcmdアカウントでサインインするだけです。URLや
+> 設定は不要です。
+
 > **ChatGPTをお使いの方へ:** TRIGGERcmdはすぐに使えるアプリとしても提供
 > されています。
 > **https://chatgpt.com/apps/triggercmd/asdk_app_694c84d39cb881918c6d181ae69e33fc**
