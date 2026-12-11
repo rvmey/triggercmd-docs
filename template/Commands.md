@@ -4,19 +4,21 @@ The easiest way to add or edit commands is with the GUI Command Editor shown bel
 
 ![GUI Editor](images/windows-command.png)
 
-| Field | Description |
-| --- | ----------- |
-| Trigger | The name of your trigger |
-| Command | The command that will run when triggered |
-| Off Command | The command that will run when triggered with "off" as the parameter (requires Allow Parameters to be true) |
-| Ground | foreground or background agent |
-| Voice | What you'll say to Alexa or Google Assistant |
-| Voice/MCP Reply | The old conversational Alexa skills say this back to you, and MCP receives the result if you have {{result}} in this field or turn on Return Output |
-| Return Output | If true, the agent sends the command's output back when it finishes, so AI assistants can read it — see **Getting a command's output** below |
-| MCP Tools Description | Tells the AI assistant what this command does and how to use its parameters — see [MCP Server](./MCPServer.md) |
-| Allow Parameters | Whether to allow parameters |
-| Quote Parameters | If true, parameters are wrapped in quotes so they are passed as one string instead of multiple parameters |
-| Icon | An icon for the command — pick one from the list or paste in your own |
+| Field | commands.json key | Description |
+| --- | --- | ----------- |
+| Trigger | `trigger` | The name of your trigger |
+| Command | `command` | The command that will run when triggered |
+| Off Command | `offCommand` | The command that will run when triggered with "off" as the parameter (requires Allow Parameters to be true) |
+| Ground | `ground` | foreground or background agent |
+| Voice | `voice` | What you'll say to Alexa or Google Assistant |
+| Voice/MCP Reply | `voiceReply` | The old conversational Alexa skills say this back to you, and MCP receives the result if you have {{result}} in this field or turn on Return Output |
+| Return Output | `returnOutput` | If true, the agent sends the command's output back when it finishes, so AI assistants can read it — see **Getting a command's output** below |
+| MCP Tool Description | `mcpToolDescription` | Tells the AI assistant what this command does and how to use its parameters — see [MCP Server](./MCPServer.md) |
+| Allow Parameters | `allowParams` | Whether to allow parameters |
+| Quote Parameters | `quoteParams` | If true, parameters are wrapped in quotes so they are passed as one string instead of multiple parameters |
+| Icon | `icon` | An icon for the command — pick one from the list or paste in your own |
+
+In commands.json, true/false fields are strings: `"true"` or `"false"`.  See [Editing commands.json directly](./MCPServer.md) for an example entry.
 
 ## Details
 

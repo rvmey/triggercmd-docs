@@ -4,19 +4,21 @@ A maneira mais fácil de adicionar ou editar comandos é com o Editor de Comando
 
 ![Editor GUI](images/windows-command.png)
 
-| Campo | Descrição |
-| --- | ----------- |
-| Trigger | O nome do seu trigger |
-| Command | O comando que será executado ao ser acionado |
-| Off Command | O comando que será executado ao ser acionado com "desligar" como parâmetro (requer que Permitir Parâmetros esteja ativado) |
-| Ground | Agente em primeiro plano ou segundo plano |
-| Voice | O que você dirá para a Alexa ou o Google Assistant |
-| Voice/MCP Reply | As antigas skills conversacionais da Alexa dizem isto de volta, e o MCP recebe o resultado se tiver {{result}} neste campo ou ativar Return Output |
-| Return Output | Se ativado, o agente envia a saída do comando quando ele termina, para que assistentes de IA possam lê-la — veja **Obter a saída de um comando** abaixo |
-| MCP Tools Description | Informa ao assistente de IA o que este comando faz e como usar seus parâmetros — veja [Servidor MCP](./MCPServer.md) |
-| Permitir Parâmetros | Se permite parâmetros |
-| Quote Parameters | Se verdadeiro, os parâmetros são envolvidos entre aspas para que sejam passados como uma única string em vez de múltiplos parâmetros |
-| Icon | Um ícone para o comando — escolha um da lista ou cole o seu próprio |
+| Campo | commands.json | Descrição |
+| --- | --- | ----------- |
+| Trigger | `trigger` | O nome do seu trigger |
+| Command | `command` | O comando que será executado ao ser acionado |
+| Off Command | `offCommand` | O comando que será executado ao ser acionado com "desligar" como parâmetro (requer que Permitir Parâmetros esteja ativado) |
+| Ground | `ground` | Agente em primeiro plano ou segundo plano |
+| Voice | `voice` | O que você dirá para a Alexa ou o Google Assistant |
+| Voice/MCP Reply | `voiceReply` | As antigas skills conversacionais da Alexa dizem isto de volta, e o MCP recebe o resultado se tiver {{result}} neste campo ou ativar Return Output |
+| Return Output | `returnOutput` | Se ativado, o agente envia a saída do comando quando ele termina, para que assistentes de IA possam lê-la — veja **Obter a saída de um comando** abaixo |
+| MCP Tool Description | `mcpToolDescription` | Informa ao assistente de IA o que este comando faz e como usar seus parâmetros — veja [Servidor MCP](./pt/MCPServer.md) |
+| Permitir Parâmetros | `allowParams` | Se permite parâmetros |
+| Quote Parameters | `quoteParams` | Se verdadeiro, os parâmetros são envolvidos entre aspas para que sejam passados como uma única string em vez de múltiplos parâmetros |
+| Icon | `icon` | Um ícone para o comando — escolha um da lista ou cole o seu próprio |
+
+No commands.json, campos de verdadeiro/falso são strings: `"true"` ou `"false"`.  Veja [Editando o commands.json diretamente](./pt/MCPServer.md) para uma entrada de exemplo.
 
 ## Detalhes
 
@@ -26,7 +28,7 @@ O campo **Off Command** só está disponível quando **Permitir Parâmetros** es
 
 Defina **Ground** como segundo plano apenas se você tiver instalado o agente em segundo plano. Você pode instalar o agente em segundo plano no Windows e Linux (incluindo o Raspberry Pi), mas não no Mac. O agente em segundo plano é iniciado quando o seu computador é ligado, em vez de iniciar quando você faz login, então você pode usá-lo para reiniciar mesmo que não esteja logado.
 
-O campo **Voice/MCP Reply** é utilizado pelas antigas skills "conversacionais" da Alexa e pelo [MCP](./MCPServer.md). As skills conversacionais da Alexa são:
+O campo **Voice/MCP Reply** é utilizado pelas antigas skills "conversacionais" da Alexa e pelo [MCP](./pt/MCPServer.md). As skills conversacionais da Alexa são:
 * [TRIGGERcmd](https://www.amazon.com/gp/product/B06XFN2TZN)
 * [Comando TRIGGER](https://www.amazon.com/gp/product/B074TV61DK) 
 * [TC](https://www.amazon.com/gp/product/B0BMGG4SHS).  
@@ -39,7 +41,7 @@ Para maior segurança, os seus comandos **não** são armazenados na nuvem. Eles
 
 ## Obter a saída de um comando
 
-Há duas formas de enviar o resultado de um comando de volta ao TRIGGERcmd, para que um assistente de IA que use [MCP](./MCPServer.md) possa lê-lo, ou a Alexa possa dizê-lo com {{result}}.
+Há duas formas de enviar o resultado de um comando de volta ao TRIGGERcmd, para que um assistente de IA que use [MCP](./pt/MCPServer.md) possa lê-lo, ou a Alexa possa dizê-lo com {{result}}.
 
 ### Return Output
 

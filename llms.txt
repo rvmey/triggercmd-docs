@@ -1,0 +1,48 @@
+# TRIGGERcmd
+
+> TRIGGERcmd is a cloud service that securely runs commands on your computers remotely. You install a small agent on each computer, define commands on it, then trigger them from a phone, Alexa, Google Assistant, IFTTT, Zapier, the REST API, the tcmd CLI, or an AI assistant over MCP.
+
+These docs are Markdown files; each link below is the raw Markdown. The human-readable site is https://docs.triggercmd.com/ (it renders these same files with JavaScript). Translations are in the /es/, /pt/, /de/, /fr/, /it/ and /jp/ folders, with the same file names.
+
+Key facts for AI agents:
+
+- MCP server URL: https://www.triggercmd.com/mcp (Streamable HTTP)
+- MCP auth: OAuth 2.1 with dynamic client registration and PKCE, or `Authorization: Bearer <TRIGGERcmd token>`
+- Claude Code: `claude mcp add --transport http triggercmd https://www.triggercmd.com/mcp`, then `/mcp` to sign in
+- MCP tools: `list_commands`, `run_command` (computer, command, parameters, timeoutSeconds), `get_run_result` (runId, timeoutSeconds), and `run_<computer>_<command>` for each command with an MCP Tool Description
+- Output waits default to 15 seconds, max 55; slower commands return a runId for `get_run_result`
+- Commands are stored only on each computer, in ~/.TRIGGERcmdData/commands.json
+
+## MCP and AI assistants
+
+- [MCP Server](https://docs.triggercmd.com/MCPServer.md): connecting Claude, ChatGPT, Claude Code, VS Code, Cursor and other MCP clients; the tools; getting command output; notes for AI agents; troubleshooting
+- [Commands](https://docs.triggercmd.com/Commands.md): command fields and their commands.json keys, Return Output, the SendResult script, environment variables
+
+## Getting started
+
+- [Quick Start](https://docs.triggercmd.com/QuickStart.md): create an account, install an agent, run a first command
+- [Install on Windows](https://docs.triggercmd.com/InstallWindows.md)
+- [Install on Mac](https://docs.triggercmd.com/InstallMac.md)
+- [Install on Linux](https://docs.triggercmd.com/InstallLinux.md)
+- [Install on Raspberry Pi](https://docs.triggercmd.com/InstallRaspberryPi.md)
+- [Computers](https://docs.triggercmd.com/Computers.md)
+- [Computer Sharing](https://docs.triggercmd.com/ComputerSharing.md)
+
+## API and CLI
+
+- [Trigger Command API](https://docs.triggercmd.com/API/TriggerCommand.md): POST https://www.triggercmd.com/api/run/trigger
+- [List Commands API](https://docs.triggercmd.com/API/ListCommands.md): POST https://www.triggercmd.com/api/command/list
+- [tcmd CLI](https://docs.triggercmd.com/tcmdCLI.md): trigger and list commands from a terminal
+
+## Optional
+
+- [Trigger a command](https://docs.triggercmd.com/TriggerCommands.md): overview of ways to trigger commands
+- [Alexa](https://docs.triggercmd.com/Alexa.md)
+- [Google Assistant](https://docs.triggercmd.com/SmartHomeGoogle.md)
+- [IFTTT](https://docs.triggercmd.com/IFTTT.md)
+- [Zapier](https://docs.triggercmd.com/Zapier.md)
+- [Make](https://docs.triggercmd.com/Make.md)
+- [Microsoft Power Automate](https://docs.triggercmd.com/MSPowerAutomate.md)
+- [Pipedream](https://docs.triggercmd.com/Pipedream.md)
+- [viaSocket](https://docs.triggercmd.com/viaSocket.md)
+- [TRIGGERcmd forum](https://www.triggercmd.com/forum/category/5/instructions): questions not covered here

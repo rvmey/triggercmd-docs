@@ -4,19 +4,21 @@ Der einfachste Weg, Befehle hinzuzufügen oder zu bearbeiten, ist mit dem GUI-Be
 
 ![GUI-Editor](./images/windows-command.png)
 
-| Feld | Beschreibung |
-| --- | ----------- |
-| Trigger | Der Name Ihres Triggers |
-| Command | Der Befehl, der beim Auslösen ausgeführt wird |
-| Off Command | Der Befehl, der ausgeführt wird, wenn "off" als Parameter übergeben wird (erfordert, dass Allow Parameters aktiviert ist) |
-| Ground | Vordergrund- oder Hintergrund-Agent |
-| Voice | Was Sie zu Alexa oder Google Assistant sagen |
-| Voice/MCP Reply | Die alten konversationellen Alexa-Skills sagen dies zurück, und MCP empfängt das Ergebnis, wenn Sie {{result}} in diesem Feld haben oder Return Output aktivieren |
-| Return Output | Wenn aktiviert, sendet der Agent die Ausgabe des Befehls zurück, wenn er fertig ist, damit KI-Assistenten sie lesen können — siehe **Die Ausgabe eines Befehls erhalten** unten |
-| MCP Tools Description | Teilt dem KI-Assistenten mit, was dieser Befehl tut und wie seine Parameter verwendet werden — siehe [MCP-Server](./MCPServer.md) |
-| Allow Parameters | Ob Parameter erlaubt sind |
-| Quote Parameters | Wenn aktiviert, werden Parameter in Anführungszeichen gesetzt, sodass sie als eine einzelne Zeichenkette statt als mehrere Parameter übergeben werden |
-| Icon | Ein Symbol für den Befehl — wählen Sie eines aus der Liste oder fügen Sie Ihr eigenes ein |
+| Feld | commands.json | Beschreibung |
+| --- | --- | ----------- |
+| Trigger | `trigger` | Der Name Ihres Triggers |
+| Command | `command` | Der Befehl, der beim Auslösen ausgeführt wird |
+| Off Command | `offCommand` | Der Befehl, der ausgeführt wird, wenn "off" als Parameter übergeben wird (erfordert, dass Allow Parameters aktiviert ist) |
+| Ground | `ground` | Vordergrund- oder Hintergrund-Agent |
+| Voice | `voice` | Was Sie zu Alexa oder Google Assistant sagen |
+| Voice/MCP Reply | `voiceReply` | Die alten konversationellen Alexa-Skills sagen dies zurück, und MCP empfängt das Ergebnis, wenn Sie {{result}} in diesem Feld haben oder Return Output aktivieren |
+| Return Output | `returnOutput` | Wenn aktiviert, sendet der Agent die Ausgabe des Befehls zurück, wenn er fertig ist, damit KI-Assistenten sie lesen können — siehe **Die Ausgabe eines Befehls erhalten** unten |
+| MCP Tool Description | `mcpToolDescription` | Teilt dem KI-Assistenten mit, was dieser Befehl tut und wie seine Parameter verwendet werden — siehe [MCP-Server](./de/MCPServer.md) |
+| Allow Parameters | `allowParams` | Ob Parameter erlaubt sind |
+| Quote Parameters | `quoteParams` | Wenn aktiviert, werden Parameter in Anführungszeichen gesetzt, sodass sie als eine einzelne Zeichenkette statt als mehrere Parameter übergeben werden |
+| Icon | `icon` | Ein Symbol für den Befehl — wählen Sie eines aus der Liste oder fügen Sie Ihr eigenes ein |
+
+In commands.json sind Ja/Nein-Felder Zeichenketten: `"true"` oder `"false"`.  Ein Beispieleintrag steht unter [commands.json direkt bearbeiten](./de/MCPServer.md).
 
 ## Details
 
@@ -26,7 +28,7 @@ Das Feld **Off Command** ist nur verfügbar, wenn **Allow Parameters** aktiviert
 
 Setzen Sie **Ground** nur auf Hintergrund, wenn Sie den Hintergrund-Agenten installiert haben. Sie können den Hintergrund-Agenten unter Windows und Linux (einschließlich Raspberry Pi) installieren, aber nicht auf dem Mac. Der Hintergrund-Agent startet beim Hochfahren des Computers, anstatt beim Anmelden, sodass Sie ihn zum Neustarten verwenden können, auch wenn Sie nicht angemeldet sind.
 
-Das Feld **Voice/MCP Reply** wird von den alten "konversationellen" Alexa-Skills und von [MCP](./MCPServer.md) verwendet. Die konversationellen Alexa-Skills sind:
+Das Feld **Voice/MCP Reply** wird von den alten "konversationellen" Alexa-Skills und von [MCP](./de/MCPServer.md) verwendet. Die konversationellen Alexa-Skills sind:
 * [TRIGGERcmd](https://www.amazon.com/gp/product/B06XFN2TZN)
 * [TRIGGER command](https://www.amazon.com/gp/product/B074TV61DK) 
 * [TC](https://www.amazon.com/gp/product/B0BMGG4SHS).  
@@ -39,7 +41,7 @@ Aus Sicherheitsgründen werden Ihre Befehle **nicht** in der Cloud gespeichert. 
 
 ## Die Ausgabe eines Befehls erhalten
 
-Es gibt zwei Möglichkeiten, das Ergebnis eines Befehls an TRIGGERcmd zurückzusenden, damit ein KI-Assistent es über [MCP](./MCPServer.md) lesen oder Alexa es mit {{result}} sagen kann.
+Es gibt zwei Möglichkeiten, das Ergebnis eines Befehls an TRIGGERcmd zurückzusenden, damit ein KI-Assistent es über [MCP](./de/MCPServer.md) lesen oder Alexa es mit {{result}} sagen kann.
 
 ### Return Output
 

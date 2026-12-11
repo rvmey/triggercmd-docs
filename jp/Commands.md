@@ -10,19 +10,21 @@
 
 ![GUIエディター](./images/windows-command.png)
 
-| フィールド | 説明 |
-| --- | --- |
-| Trigger | トリガーの名前 |
-| Command | トリガーされたときに実行されるコマンド |
-| Off Command | パラメータが「off」の場合に実行されるコマンド（Allow Parametersが有効である必要があります） |
-| Ground | フォアグラウンドまたはバックグラウンドエージェント |
-| Voice | AlexaやGoogle Assistantに話しかける言葉 |
-| Voice/MCP Reply | 旧会話型Alexaスキルがこれを返答し、MCPはこのフィールドに{{result}}がある場合、またはReturn Outputを有効にした場合に結果を受信します |
-| Return Output | 有効にすると、コマンドの終了時にエージェントがその出力を送り返し、AIアシスタントが読めるようになります — 下の **コマンドの出力を受け取る** を参照 |
-| MCP Tools Description | AIアシスタントにこのコマンドの機能とパラメータの使い方を伝えます — [MCPサーバー](./MCPServer.md)を参照 |
-| Allow Parameters | パラメータを許可するかどうか |
-| Quote Parameters | 有効にすると、パラメータが引用符で囲まれ、複数のパラメータではなく1つの文字列として渡されます |
-| Icon | コマンドのアイコン — リストから選ぶか、独自のものを貼り付けます |
+| フィールド | commands.json | 説明 |
+| --- | --- | ----------- |
+| Trigger | `trigger` | トリガーの名前 |
+| Command | `command` | トリガーされたときに実行されるコマンド |
+| Off Command | `offCommand` | パラメータが「off」の場合に実行されるコマンド（Allow Parametersが有効である必要があります） |
+| Ground | `ground` | フォアグラウンドまたはバックグラウンドエージェント |
+| Voice | `voice` | AlexaやGoogle Assistantに話しかける言葉 |
+| Voice/MCP Reply | `voiceReply` | 旧会話型Alexaスキルがこれを返答し、MCPはこのフィールドに{{result}}がある場合、またはReturn Outputを有効にした場合に結果を受信します |
+| Return Output | `returnOutput` | 有効にすると、コマンドの終了時にエージェントがその出力を送り返し、AIアシスタントが読めるようになります — 下の **コマンドの出力を受け取る** を参照 |
+| MCP Tool Description | `mcpToolDescription` | AIアシスタントにこのコマンドの機能とパラメータの使い方を伝えます — [MCPサーバー](./jp/MCPServer.md)を参照 |
+| Allow Parameters | `allowParams` | パラメータを許可するかどうか |
+| Quote Parameters | `quoteParams` | 有効にすると、パラメータが引用符で囲まれ、複数のパラメータではなく1つの文字列として渡されます |
+| Icon | `icon` | コマンドのアイコン — リストから選ぶか、独自のものを貼り付けます |
+
+commands.jsonでは、true/falseのフィールドは文字列です: `"true"` または `"false"`。エントリの例は[commands.jsonを直接編集する](./jp/MCPServer.md)を参照してください。
 
 ## 詳細
 
@@ -32,7 +34,7 @@
 
 **Ground** をバックグラウンドに設定するのは、バックグラウンドエージェントをインストールしている場合のみです。バックグラウンドエージェントはWindowsやLinux（Raspberry Pi含む）でインストールできますが、Macではできません。バックグラウンドエージェントはコンピューターの起動時に開始されるため、ログインしていなくても再起動などが可能です。
 
-**Voice/MCP Reply** フィールドは、旧「会話型」Alexaスキルと[MCP](./MCPServer.md)で使用されます。会話型Alexaスキルは以下の通りです：
+**Voice/MCP Reply** フィールドは、旧「会話型」Alexaスキルと[MCP](./jp/MCPServer.md)で使用されます。会話型Alexaスキルは以下の通りです：
 * [TRIGGERcmd](https://www.amazon.com/gp/product/B06XFN2TZN)
 * [TRIGGER command](https://www.amazon.com/gp/product/B074TV61DK)
 * [TC](https://www.amazon.com/gp/product/B0BMGG4SHS)
@@ -45,7 +47,7 @@
 
 ## コマンドの出力を受け取る
 
-コマンドの結果を TRIGGERcmd に送り返す方法は2つあります。送り返すと、[MCP](./MCPServer.md) を使う AI アシスタントがそれを読んだり、Alexa が {{result}} で話したりできます。
+コマンドの結果を TRIGGERcmd に送り返す方法は2つあります。送り返すと、[MCP](./jp/MCPServer.md) を使う AI アシスタントがそれを読んだり、Alexa が {{result}} で話したりできます。
 
 ### Return Output
 

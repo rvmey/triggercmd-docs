@@ -5,6 +5,7 @@
 * [Computers](pt/Computers.md)
 * [Commands](pt/Commands.md)
 * [Trigger a command](pt/TriggerCommands.md)
+* [MCP Server (AI Assistants)](pt/MCPServer.md)
 * Voice Assistants
   * [Alexa](pt/Alexa.md)
   * [Google Assistant](pt/SmartHomeGoogle.md)

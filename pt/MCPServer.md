@@ -11,6 +11,15 @@ o acionará para você.
 Ele já está em execução para todas as contas do TRIGGERcmd — não há nada para
 instalar no seu computador para usá-lo.
 
+## Referência rápida
+
+| | |
+| --- | --- |
+| URL do servidor | `https://www.triggercmd.com/mcp` |
+| Transport | Streamable HTTP |
+| Autenticação | OAuth 2.1 (registro dinâmico de clientes e PKCE), ou `Authorization: Bearer <seu token do TRIGGERcmd>` |
+| Ferramentas | `list_commands`, `run_command`, `get_run_result`, e mais uma ferramenta `run_<computador>_<comando>` para cada comando que tenha uma MCP Tool Description |
+
 ---
 
 ## Conectando um assistente de IA
@@ -34,22 +43,100 @@ ferramenta de IA abrirá automaticamente uma página de login/autorização do
 TRIGGERcmd. Aprove uma vez e o assistente poderá então ver e executar os
 comandos da sua conta do TRIGGERcmd.
 
-> **Usuários do Claude:** o TRIGGERcmd também está disponível como um
-> conector pronto — basta adicioná-lo em **https://claude.ai/directory/triggercmd**
-> e fazer login com sua conta do TRIGGERcmd. Sem necessidade de URL ou
-> configuração.
+#### Claude (claude.ai e Claude Desktop)
 
-> **Usuários do ChatGPT:** o TRIGGERcmd também está disponível como um
-> aplicativo pronto — basta instalá-lo em
-> **https://chatgpt.com/apps/triggercmd/asdk_app_694c84d39cb881918c6d181ae69e33fc**
-> e fazer login com sua conta do TRIGGERcmd. Sem necessidade de URL ou
-> configuração.
+O TRIGGERcmd está disponível como um conector pronto — basta adicioná-lo em
+**https://claude.ai/directory/triggercmd** e entrar com sua conta do
+TRIGGERcmd. Nenhuma URL ou configuração necessária.
+
+Você também pode adicioná-lo manualmente: vá em **Settings → Connectors → Add
+custom connector** e informe `https://www.triggercmd.com/mcp` como URL.
+
+#### Claude Code
+
+Execute isto em um terminal:
+
+```bash
+claude mcp add --transport http triggercmd https://www.triggercmd.com/mcp
+```
+
+Depois inicie o Claude Code, digite `/mcp`, escolha **triggercmd** e entre na
+sua conta. Adicione `--scope user` ao comando acima para usar o TRIGGERcmd em
+todos os projetos, e não só no atual.
+
+#### ChatGPT
+
+O TRIGGERcmd está disponível como um app pronto — basta instalá-lo em
+**https://chatgpt.com/apps/triggercmd/asdk_app_694c84d39cb881918c6d181ae69e33fc**
+e entrar com sua conta do TRIGGERcmd. Nenhuma URL ou configuração necessária.
+
+#### VS Code
+
+Adicione isto ao `.vscode/mcp.json` do seu projeto (ou execute **MCP: Add
+Server** na paleta de comandos), depois inicie o servidor e entre na sua conta
+quando for solicitado:
+
+```json
+{
+  "servers": {
+    "triggercmd": {
+      "type": "http",
+      "url": "https://www.triggercmd.com/mcp"
+    }
+  }
+}
+```
+
+#### Cursor
+
+Adicione isto ao `~/.cursor/mcp.json` (ou ao `.cursor/mcp.json` do seu projeto):
+
+```json
+{
+  "mcpServers": {
+    "triggercmd": {
+      "url": "https://www.triggercmd.com/mcp"
+    }
+  }
+}
+```
+
+#### Outras ferramentas de IA
+
+Use `https://www.triggercmd.com/mcp` como URL do servidor, com o transporte
+"HTTP" ou "Streamable HTTP". Os detalhes de OAuth estão publicados em
+`https://www.triggercmd.com/.well-known/oauth-protected-resource/mcp`, então a
+maioria das ferramentas os encontra automaticamente.
+
+### Usando seu token em vez de entrar na conta
+
+Se a sua ferramenta de IA não consegue entrar com OAuth — por exemplo, um
+script, um job de CI ou um agente rodando sem navegador —, você pode enviar seu
+token do TRIGGERcmd em um cabeçalho `Authorization`. Copie o token na página
+[Instructions](https://www.triggercmd.com/user/computer/create).
+
+Para o Claude Code:
+
+```bash
+claude mcp add --transport http triggercmd https://www.triggercmd.com/mcp \
+  --header "Authorization: Bearer $TRIGGERCMD_TOKEN"
+```
+
+Para outras ferramentas, adicione o cabeçalho `Authorization: Bearer <seu token>`
+onde a ferramenta permitir definir cabeçalhos para um servidor MCP.
+
+> **Mantenha seu token em segredo.** Ele dá acesso total à sua conta do
+> TRIGGERcmd, incluindo executar qualquer um dos seus comandos. Não o coloque em
+> arquivos de configuração que você compartilha ou envia para o controle de
+> versão — use uma variável de ambiente. Se ele vazar, use **Revoke All Tokens**
+> na página [Token Usage](https://www.triggercmd.com/user/tokenusage) para
+> invalidá-lo (seus agentes vão precisar do novo token). Entrar com OAuth é mais
+> seguro quando a sua ferramenta oferece suporte.
 
 ### Opção 2 — Servidor local stdio
 
-Se sua ferramenta de IA suportar apenas servidores MCP executados localmente
-("stdio") — por exemplo, algumas configurações do Claude Desktop —, use o
-projeto complementar:
+Se a sua ferramenta de IA só suporta servidores MCP executados localmente
+("stdio"), use o projeto complementar:
 
 **https://github.com/rvmey/triggercmd-mcp-stdio**
 
@@ -138,7 +225,7 @@ Quando um comando tem **Return Output** ativado (ou usa {{result}} na sua **Voic
 - o que imprimiu em stderr, se houver, para que o assistente possa ver avisos e erros
 - o seu código de saída, se falhou
 
-Veja [Obter a saída de um comando](./Commands.md) para saber como ativar o Return Output.
+Veja [Obter a saída de um comando](./pt/Commands.md) para saber como ativar o Return Output.
 
 Por padrão, o assistente espera até 15 segundos. Ele pode pedir para esperar mais com `timeoutSeconds`, até 55 segundos, ou defini-lo como 0 para não esperar. Se o comando não terminar a tempo, ele continua em execução, e o assistente recebe um `runId` que pode passar para `get_run_result` para verificar depois. Assim, um comando demorado não trava a conversa.
 
@@ -151,8 +238,8 @@ Os outros comandos não esperam: o assistente é informado de que o comando foi 
 Para fazer um comando aparecer para os assistentes de IA como sua própria
 ferramenta nomeada:
 
-1. Abra as configurações do comando (no `commands.json` do seu agente local do
-   TRIGGERcmd, ou onde quer que você gerencie esse comando).
+1. Abra o comando no GUI Command Editor do agente do TRIGGERcmd (ou edite o
+   `commands.json` diretamente — veja abaixo).
 2. Preencha **MCP Tool Description** com uma frase curta e clara descrevendo o
    que o comando faz e/ou quando ele deve ser usado — por exemplo, "Desliga
    todas as luzes do porão" ou "Reinicia o servidor Plex."
@@ -172,3 +259,61 @@ ferramenta dedicada para esse comando, descrita do jeito que você escreveu.
   parâmetro pode ser uma porcentagem de brilho como 50", e não apenas "Luzes."
 - Mantenha curto — uma ou duas frases já bastam. O assistente a lê toda vez
   que decide se vai usar a ferramenta.
+- Mantenha curtos também os nomes do computador e do comando. O nome da
+  ferramenta é formado pelos dois, e algumas ferramentas de IA recusam nomes de
+  ferramenta com mais de 64 caracteres.
+
+### Editando o commands.json diretamente
+
+Seus comandos ficam armazenados no seu computador em `commands.json`, na pasta
+`.TRIGGERcmdData` da sua pasta de usuário. Um agente de IA com acesso aos seus
+arquivos pode adicionar ou editar comandos ali. Veja uma entrada com todos os
+campos relacionados ao MCP preenchidos:
+
+```json
+{
+  "trigger": "Basement Lights",
+  "command": "python C:\\scripts\\lights.py basement",
+  "offCommand": "",
+  "ground": "foreground",
+  "voice": "basement lights",
+  "voiceReply": "",
+  "allowParams": "true",
+  "quoteParams": "false",
+  "returnOutput": "true",
+  "mcpToolDescription": "Turns on the basement lights, or sets brightness. The parameter can be a percentage like 50.",
+  "icon": "💡"
+}
+```
+
+- `trigger` é o nome do comando, e `mcpToolDescription` é a MCP Tool Description.
+- Campos de verdadeiro/falso são strings: `"true"` ou `"false"`.
+- O arquivo é um array JSON dessas entradas. Ele precisa continuar sendo um JSON válido — faça um backup antes de editar.
+- O agente detecta as alterações e as sincroniza com a sua conta. Veja [Comandos](./pt/Commands.md) para saber o que cada campo faz.
+
+---
+
+## Notas para agentes de IA
+
+Se você é um agente de IA usando estas ferramentas, é assim que elas se comportam:
+
+- **Comece com `list_commands`.** Ele retorna uma linha por comando, como
+  `**Office PC**: Play Music (voice: "music") 🔧 *Plays my work playlist*`.
+  A parte 🔧 é a MCP Tool Description, se o comando tiver uma.
+- **Passe os nomes exatamente como listados.** `run_command` recebe os nomes de computador e de comando mostrados por `list_commands`.
+- **Resultados.** Executar um comando retorna um resultado em texto que inclui um `runId` de 24 caracteres. O resultado é marcado como erro (`isError`) quando o comando termina com um código de saída diferente de zero.
+  - Se o comando retorna saída, você recebe o stdout, o stderr (se houver) e o código de saída (se ele falhou).
+  - Se ele não retorna saída, você é informado de que foi enviado. Use `get_run_result` para confirmar que o computador o iniciou.
+- **Comandos demorados.** Se a saída não chegar dentro de `timeoutSeconds` (padrão 15, máximo 55), o comando continua rodando. Chame `get_run_result` com o `runId`; o `timeoutSeconds` dele é 0 por padrão, então defina-o para esperar.
+- **Computadores offline.** Se `get_run_result` disser que o agente ainda não confirmou que iniciou o comando, o computador provavelmente está offline ou o agente do TRIGGERcmd não está rodando.
+- **Estes executam programas reais.** Os comandos podem desligar computadores, controlar dispositivos ou rodar qualquer script que o usuário escreveu. Confirme com o usuário antes de executar algo disruptivo, a menos que ele tenha pedido claramente.
+
+---
+
+## Solução de problemas
+
+- **A entrada na conta falha, ou você recebe "401 Unauthorized"** — remova o servidor da sua ferramenta de IA e adicione-o novamente para refazer a entrada. Se estiver usando um token, verifique se ele é válido e se está sendo enviado como `Authorization: Bearer <token>`.
+- **Só aparecem três ferramentas** — isso é normal até você dar a um comando uma MCP Tool Description. `run_command` continua executando qualquer comando.
+- **O comando nunca é executado** — confirme que o computador está ligado e que o agente do TRIGGERcmd dele está rodando e conectado à sua conta.
+- **O assistente não recebe nenhuma saída** — ative **Return Output** no comando (versão do agente 1.0.65 ou mais recente). Veja [Obter a saída de um comando](./pt/Commands.md).
+- **Um comando novo não aparece** — espere o agente sincronizar e depois reconecte ou atualize as ferramentas na sua ferramenta de IA. Algumas ferramentas só carregam a lista de ferramentas ao conectar.

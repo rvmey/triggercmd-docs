@@ -19,7 +19,19 @@ headers = {
 }
 
 r = requests.post(url, headers=headers, json=json)
+print(r.json())
 ```
+
+A mesma requisição com curl:
+
+```bash
+curl -X POST https://www.triggercmd.com/api/run/trigger \
+  -H "Authorization: Bearer $TRIGGERCMD_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"computer": "laptop", "trigger": "notepad", "params": "MyNote"}'
+```
+
+A resposta é um JSON com uma `message`, como `"Trigger sent."`.  `params` é opcional, e só é usado se o comando tiver parâmetros habilitados.
 
 Para autenticação, use um token da página de
 [Instruções](https://www.triggercmd.com/user/computer/create).
