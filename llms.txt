@@ -1,8 +1,11 @@
 # TRIGGERcmd
 
-> TRIGGERcmd is a cloud service that securely runs commands on your computers remotely. You install a small agent on each computer, define commands on it, then trigger them from a phone, Alexa, Google Assistant, IFTTT, Zapier, the REST API, the tcmd CLI, or an AI assistant over MCP.
+> TRIGGERcmd is a cloud service that securely runs commands on your Windows, Mac, Linux and Raspberry Pi computers remotely. You install a small agent on each computer, define commands on it, then trigger them from the web dashboard, a phone, Alexa, Google Assistant, IFTTT, Zapier, the REST API, the tcmd CLI, or an AI assistant such as Claude or ChatGPT over MCP. Only trigger names go to the cloud; the commands themselves stay on your computers.
 
-These docs are Markdown files; each link below is the raw Markdown. The human-readable site is https://docs.triggercmd.com/ (it renders these same files with JavaScript). Translations are in the /es/, /pt/, /de/, /fr/, /it/ and /jp/ folders, with the same file names.
+These docs are Markdown files; each link below is the raw Markdown. The human-readable site is https://docs.triggercmd.com/ (it renders these same files with JavaScript). Translations are in these folders, with the same file names: Spanish /es/, Portuguese /pt/, German /de/, French /fr/, Italian /it/ and Japanese /jp/ (note: /jp/, not /ja/; the www.triggercmd.com homepage uses /ja/).
+
+All of the English pages in one file: https://docs.triggercmd.com/llms-full.txt
+Product overview, pricing and agent downloads: https://www.triggercmd.com/llms.txt
 
 Key facts for AI agents:
 

@@ -6,7 +6,9 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
   <meta name="description" content="Documentation for TRIGGERcmd, a cloud service that securely runs commands on your computers from Alexa, Google Assistant, AI assistants over MCP, IFTTT, Zapier, an API and more.">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly index of these docs">
+  <link rel="alternate" type="text/plain" href="/llms-full.txt" title="All of these docs in one Markdown file">
   <link rel="alternate" type="text/markdown" href="/README.md">
+  <link rel="canonical" href="https://docs.triggercmd.com/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
   <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
   <link rel="shortcut icon" type="image/x-icon" href="https://triggercmd.com/favicon.ico">
@@ -14,14 +16,36 @@
 <body>
   <div id="app"></div>
   <noscript>
-    <p>This documentation needs JavaScript to display. The pages are plain Markdown files you can read directly:</p>
+    <h1>TRIGGERcmd Documentation</h1>
+    <p>TRIGGERcmd is a cloud service that securely runs commands on your Windows, Mac, Linux and Raspberry Pi computers remotely. You install a small agent on each computer, define commands on it, then trigger them from the web dashboard, a phone, Alexa, Google Assistant, IFTTT, Zapier, the REST API, the tcmd CLI, or an AI assistant such as Claude or ChatGPT over MCP. Only trigger names go to the cloud; the commands themselves stay on your computers.</p>
+    <p>This site needs JavaScript to display. Every page is a plain Markdown file you can read directly:</p>
     <ul>
       <li><a href="/llms.txt">llms.txt</a> &mdash; an index of every page, for AI agents and tools</li>
+      <li><a href="/llms-full.txt">llms-full.txt</a> &mdash; all of the English pages in one file</li>
       <li><a href="/README.md">Overview</a></li>
-      <li><a href="/QuickStart.md">Quick Start</a></li>
-      <li><a href="/MCPServer.md">MCP Server (AI assistants)</a></li>
-      <li><a href="/Commands.md">Commands</a></li>
+      <li><a href="/QuickStart.md">Quick Start: create an account, install an agent, run a first command</a></li>
+      <li><a href="/InstallWindows.md">Install on Windows</a></li>
+      <li><a href="/InstallMac.md">Install on Mac</a></li>
+      <li><a href="/InstallLinux.md">Install on Linux (Ubuntu/Debian/Red Hat)</a></li>
+      <li><a href="/InstallRaspberryPi.md">Install on Raspberry Pi</a></li>
+      <li><a href="/Computers.md">Computers</a></li>
+      <li><a href="/Commands.md">Commands: fields, commands.json, Return Output</a></li>
+      <li><a href="/TriggerCommands.md">Ways to trigger a command</a></li>
+      <li><a href="/MCPServer.md">MCP Server: connect Claude, ChatGPT, Claude Code, VS Code, Cursor and other AI assistants</a></li>
+      <li><a href="/Alexa.md">Alexa</a></li>
+      <li><a href="/SmartHomeGoogle.md">Google Assistant</a></li>
+      <li><a href="/IFTTT.md">IFTTT</a></li>
+      <li><a href="/Zapier.md">Zapier</a></li>
+      <li><a href="/Make.md">Make</a></li>
+      <li><a href="/MSPowerAutomate.md">Microsoft Power Automate</a></li>
+      <li><a href="/Pipedream.md">Pipedream</a></li>
+      <li><a href="/viaSocket.md">viaSocket</a></li>
+      <li><a href="/tcmdCLI.md">tcmd CLI tool</a></li>
+      <li><a href="/ComputerSharing.md">Computer Sharing</a></li>
+      <li><a href="/API/TriggerCommand.md">Trigger Command API</a></li>
+      <li><a href="/API/ListCommands.md">List Commands API</a></li>
     </ul>
+    <p>Translations: <a href="/es/README.md">Español</a>, <a href="/pt/README.md">Português</a>, <a href="/de/README.md">Deutsch</a>, <a href="/fr/README.md">Français</a>, <a href="/it/README.md">Italiano</a>, <a href="/jp/README.md">日本語</a>.</p>
   </noscript>
   <script>
     window.$docsify = {
@@ -35,8 +59,25 @@
       fallbackLanguages: ['en'],
       logo: '/images/logo.svg',
       executeScript: true,
-      loadSidebar: true,
       loadNavbar: true,
+      // Show a visible "Updated <month year>" line at the bottom of every page.
+      // {docsify-updated} comes from the Last-Modified header of the page's .md file.
+      formatUpdated: function (time) {
+        var d = new Date(time);
+        if (isNaN(d)) return '';
+        var lang = (location.hash.match(/^#\/(es|pt|de|fr|it|jp)\//) || [])[1] || 'en';
+        var locale = { en: 'en-US', es: 'es', pt: 'pt', de: 'de', fr: 'fr', it: 'it', jp: 'ja' }[lang];
+        return d.toLocaleDateString(locale, { year: 'numeric', month: 'long' });
+      },
+      plugins: [
+        function (hook, vm) {
+          var labels = { en: 'Updated', es: 'Actualizado', pt: 'Atualizado', de: 'Aktualisiert', fr: 'Mis à jour', it: 'Aggiornato', jp: '更新' };
+          hook.beforeEach(function (content) {
+            var lang = (vm.route.path.match(/^\/(es|pt|de|fr|it|jp)\//) || [])[1] || 'en';
+            return content + '\n\n---\n\n<small>' + labels[lang] + ': {docsify-updated}</small>\n';
+          });
+        }
+      ],
       nameLink: {
           '/es/': '#/es/',
           '/pt/': '#/pt/',
