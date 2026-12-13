@@ -227,7 +227,7 @@ Wenn bei einem Befehl **Return Output** aktiviert ist (oder er {{result}} in sei
 - was er auf stderr ausgegeben hat, falls etwas, damit der Assistent Warnungen und Fehler sehen kann
 - seinen Exit-Code, falls er fehlgeschlagen ist
 
-Unter [Die Ausgabe eines Befehls erhalten](./de/Commands.md) steht, wie Sie Return Output aktivieren.
+Unter [Die Ausgabe eines Befehls erhalten](./de/Commands.md) steht, wie Sie Return Output aktivieren. Ein Beispiel zeigt dieser [Forumsbeitrag](https://www.triggercmd.com/forum/topic/3408/ai-mcp-responses-can-include-your-command-s-stdio-and-stdout).
 
 Standardmäßig wartet der Assistent bis zu 15 Sekunden. Mit `timeoutSeconds` kann er länger warten, bis zu 55 Sekunden, oder 0 angeben, um gar nicht zu warten. Ist der Befehl nicht rechtzeitig fertig, läuft er weiter, und der Assistent erhält eine `runId`, die er später an `get_run_result` übergeben kann. So hält ein lang laufender Befehl das Gespräch nicht auf.
 

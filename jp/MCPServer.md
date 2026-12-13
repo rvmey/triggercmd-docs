@@ -221,7 +221,7 @@ Roku Playをトリガーして」のように、名前を指定して何かを�
 - stderr に出力した内容（ある場合）。アシスタントが警告やエラーを確認できます
 - 失敗した場合は終了コード
 
-Return Output を有効にする方法は [コマンドの出力を受け取る](./jp/Commands.md) を参照してください。
+Return Output を有効にする方法は [コマンドの出力を受け取る](./jp/Commands.md) を参照してください。 例は[フォーラムの投稿](https://www.triggercmd.com/forum/topic/3408/ai-mcp-responses-can-include-your-command-s-stdio-and-stdout)をご覧ください。
 
 既定では、アシスタントは最大15秒待ちます。`timeoutSeconds` で最大55秒まで長く待つことも、0 にしてまったく待たないこともできます。時間内にコマンドが終わらなかった場合も実行は続き、アシスタントは `runId` を受け取ります。これを後で `get_run_result` に渡して確認できます。そのため、時間のかかるコマンドが会話を止めることはありません。
 

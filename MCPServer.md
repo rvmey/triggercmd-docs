@@ -203,7 +203,7 @@ When a command has **Return Output** turned on (or uses {{result}} in its **Voic
 - what it printed to stderr, if anything, so the assistant can see warnings and errors
 - its exit code, if it failed
 
-See [Getting a command's output](./Commands.md) for how to turn on Return Output.
+See [Getting a command's output](./Commands.md) for how to turn on Return Output. This [forum post](https://www.triggercmd.com/forum/topic/3408/ai-mcp-responses-can-include-your-command-s-stdio-and-stdout) shows an example.
 
 By default, the assistant waits up to 15 seconds. It can ask to wait longer with `timeoutSeconds`, up to 55 seconds, or set it to 0 to not wait at all. If the command hasn't finished in time, it keeps running, and the assistant gets a `runId` it can pass to `get_run_result` to check later. That way a long-running command doesn't hold up the conversation.
 

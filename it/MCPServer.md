@@ -225,7 +225,7 @@ Quando un comando ha **Return Output** attivo (o usa {{result}} nella sua **Voic
 - ciò che ha stampato su stderr, se presente, così l'assistente può vedere avvisi ed errori
 - il suo codice di uscita, se non è riuscito
 
-Vedi [Ottenere l'output di un comando](./it/Commands.md) per attivare Return Output.
+Vedi [Ottenere l'output di un comando](./it/Commands.md) per attivare Return Output. Questo [post del forum](https://www.triggercmd.com/forum/topic/3408/ai-mcp-responses-can-include-your-command-s-stdio-and-stdout) mostra un esempio.
 
 Per impostazione predefinita, l'assistente attende fino a 15 secondi. Può chiedere di attendere di più con `timeoutSeconds`, fino a 55 secondi, o impostarlo a 0 per non attendere. Se il comando non è terminato in tempo, continua a essere eseguito, e l'assistente riceve un `runId` da passare a `get_run_result` per controllare più tardi. Così un comando lungo non blocca la conversazione.
 
