@@ -40,9 +40,41 @@ triggercmdagent
 2. Copie su token de la [página de instrucciones](https://www.triggercmd.com/user/computer/create).
 3. Péguelo en la terminal cuando se le solicite.
 
+## Iniciar el agente al iniciar sesión (opcional) :id=start-the-agent-when-you-log-in-optional
+
+En lugar del servicio en segundo plano de abajo, puede iniciar el agente con su propio usuario cada vez que inicie sesión. Así los comandos se ejecutan como usted, no como root.
+
+Detenga el agente con **CTRL-C** y luego cree un servicio de usuario de systemd con el mismo **usuario normal**:
+
+```bash
+mkdir -p ~/.config/systemd/user
+cat > ~/.config/systemd/user/triggercmdagent.service <<'EOF'
+[Unit]
+Description=TRIGGERcmd agent
+
+[Service]
+ExecStart=/usr/bin/triggercmdagent
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
+EOF
+systemctl --user daemon-reload
+systemctl --user enable --now triggercmdagent
+```
+
+Ahora el agente se inicia al iniciar sesión y se detiene al cerrarla. Para que siga en ejecución después de cerrar la sesión y se inicie al arrancar la Pi aunque nadie inicie sesión, ejecute:
+
+```bash
+sudo loginctl enable-linger $USER
+```
+
+Compruébelo con `systemctl --user status triggercmdagent` y vea su registro con `journalctl --user -u triggercmdagent`. Para desactivarlo, ejecute `systemctl --user disable --now triggercmdagent`.
+
 ## Instalar el servicio en segundo plano
 
-El servicio en segundo plano mantiene el agente en ejecución después de cerrar la sesión. Ejecuta el agente como **root**, así que los comandos también se ejecutan como root.
+El servicio en segundo plano mantiene el agente en ejecución después de cerrar la sesión. Ejecuta el agente como **root**, así que los comandos también se ejecutan como root. Para que los comandos se ejecuten con su propio usuario, [inicie el agente al iniciar sesión](#start-the-agent-when-you-log-in-optional).
 
 Detenga el agente con **CTRL-C** y luego instale el servicio:
 

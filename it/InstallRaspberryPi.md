@@ -40,9 +40,41 @@ triggercmdagent
 2. Copia il tuo token dalla [pagina delle istruzioni](https://www.triggercmd.com/user/computer/create).
 3. Incollalo nel terminale quando richiesto.
 
+## Avviare l'agente all'accesso (facoltativo) :id=start-the-agent-when-you-log-in-optional
+
+Invece del servizio in background qui sotto, puoi avviare l'agente con il tuo utente a ogni accesso. I comandi vengono così eseguiti come te, non come root.
+
+Ferma l'agente con **CTRL-C**, poi crea un servizio utente di systemd con lo stesso **utente normale**:
+
+```bash
+mkdir -p ~/.config/systemd/user
+cat > ~/.config/systemd/user/triggercmdagent.service <<'EOF'
+[Unit]
+Description=TRIGGERcmd agent
+
+[Service]
+ExecStart=/usr/bin/triggercmdagent
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
+EOF
+systemctl --user daemon-reload
+systemctl --user enable --now triggercmdagent
+```
+
+Ora l'agente si avvia all'accesso e si ferma alla disconnessione. Per tenerlo in esecuzione dopo la disconnessione e avviarlo all'accensione del Pi anche se nessuno accede, esegui:
+
+```bash
+sudo loginctl enable-linger $USER
+```
+
+Controllalo con `systemctl --user status triggercmdagent` e guarda il suo log con `journalctl --user -u triggercmdagent`. Per disattivarlo, esegui `systemctl --user disable --now triggercmdagent`.
+
 ## Installare il servizio in background
 
-Il servizio in background mantiene l'agente in esecuzione dopo la disconnessione. Esegue l'agente come **root**, quindi anche i comandi vengono eseguiti come root.
+Il servizio in background mantiene l'agente in esecuzione dopo la disconnessione. Esegue l'agente come **root**, quindi anche i comandi vengono eseguiti come root. Per eseguire i comandi con il tuo utente, [avvia invece l'agente all'accesso](#start-the-agent-when-you-log-in-optional).
 
 Ferma l'agente con **CTRL-C**, poi installa il servizio:
 

@@ -40,9 +40,41 @@ triggercmdagent
 2. Copiez votre jeton depuis la [page d'instructions](https://www.triggercmd.com/user/computer/create).
 3. Collez-le dans le terminal quand il vous est demandé.
 
+## Démarrer l'agent à l'ouverture de session (facultatif) :id=start-the-agent-when-you-log-in-optional
+
+Au lieu du service d'arrière-plan ci-dessous, vous pouvez démarrer l'agent sous votre propre utilisateur à chaque ouverture de session. Les commandes s'exécutent alors en votre nom, et non en tant que root.
+
+Arrêtez l'agent avec **CTRL-C**, puis créez un service utilisateur systemd avec le même **utilisateur normal** :
+
+```bash
+mkdir -p ~/.config/systemd/user
+cat > ~/.config/systemd/user/triggercmdagent.service <<'EOF'
+[Unit]
+Description=TRIGGERcmd agent
+
+[Service]
+ExecStart=/usr/bin/triggercmdagent
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
+EOF
+systemctl --user daemon-reload
+systemctl --user enable --now triggercmdagent
+```
+
+L'agent démarre maintenant à l'ouverture de session et s'arrête à la déconnexion. Pour qu'il continue de tourner après la déconnexion et démarre avec le Pi même si personne ne se connecte, exécutez :
+
+```bash
+sudo loginctl enable-linger $USER
+```
+
+Vérifiez-le avec `systemctl --user status triggercmdagent` et consultez son journal avec `journalctl --user -u triggercmdagent`. Pour le désactiver, exécutez `systemctl --user disable --now triggercmdagent`.
+
 ## Installer le service d'arrière-plan
 
-Le service d'arrière-plan maintient l'agent en marche après votre déconnexion. Il exécute l'agent en tant que **root**, donc les commandes s'exécutent aussi en tant que root.
+Le service d'arrière-plan maintient l'agent en marche après votre déconnexion. Il exécute l'agent en tant que **root**, donc les commandes s'exécutent aussi en tant que root. Pour que les commandes s'exécutent sous votre propre utilisateur, [démarrez plutôt l'agent à l'ouverture de session](#start-the-agent-when-you-log-in-optional).
 
 Arrêtez l'agent avec **CTRL-C**, puis installez le service :
 

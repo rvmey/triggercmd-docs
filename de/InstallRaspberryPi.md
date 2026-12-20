@@ -40,9 +40,41 @@ triggercmdagent
 2. Kopieren Sie Ihr Token von der [Anleitungsseite](https://www.triggercmd.com/user/computer/create).
 3. Fügen Sie es im Terminal ein, wenn Sie dazu aufgefordert werden.
 
+## Agent bei der Anmeldung starten (optional) :id=start-the-agent-when-you-log-in-optional
+
+Statt den Hintergrunddienst unten zu verwenden, können Sie den Agent bei jeder Anmeldung unter Ihrem eigenen Benutzer starten. Die Befehle laufen dann als Sie, nicht als root.
+
+Beenden Sie den Agent mit **STRG+C** und erstellen Sie dann als derselbe **normale Benutzer** einen systemd-Benutzerdienst:
+
+```bash
+mkdir -p ~/.config/systemd/user
+cat > ~/.config/systemd/user/triggercmdagent.service <<'EOF'
+[Unit]
+Description=TRIGGERcmd agent
+
+[Service]
+ExecStart=/usr/bin/triggercmdagent
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
+EOF
+systemctl --user daemon-reload
+systemctl --user enable --now triggercmdagent
+```
+
+Der Agent startet jetzt bei der Anmeldung und stoppt bei der Abmeldung. Damit er nach der Abmeldung weiterläuft und beim Hochfahren des Pi startet, auch wenn sich niemand anmeldet, führen Sie Folgendes aus:
+
+```bash
+sudo loginctl enable-linger $USER
+```
+
+Prüfen Sie ihn mit `systemctl --user status triggercmdagent` und sehen Sie sein Protokoll mit `journalctl --user -u triggercmdagent`. Zum Abschalten führen Sie `systemctl --user disable --now triggercmdagent` aus.
+
 ## Hintergrunddienst installieren
 
-Der Hintergrunddienst hält den Agent nach dem Abmelden am Laufen. Er führt den Agent als **root** aus, daher laufen auch die Befehle als root.
+Der Hintergrunddienst hält den Agent nach dem Abmelden am Laufen. Er führt den Agent als **root** aus, daher laufen auch die Befehle als root. Damit Befehle als Ihr eigener Benutzer laufen, [starten Sie den Agent stattdessen bei der Anmeldung](#start-the-agent-when-you-log-in-optional).
 
 Beenden Sie den Agent mit **STRG+C** und installieren Sie dann den Dienst:
 

@@ -40,9 +40,41 @@ triggercmdagent
 2. [手順ページ](https://www.triggercmd.com/user/computer/create)からトークンをコピーします。
 3. ターミナルで求められたら貼り付けます。
 
+## ログイン時にエージェントを起動する（任意） :id=start-the-agent-when-you-log-in-optional
+
+下のバックグラウンド サービスの代わりに、ログインするたびに自分のユーザーでエージェントを起動できます。コマンドはrootではなく、あなたのユーザーとして実行されます。
+
+**CTRL-C**でエージェントを停止してから、同じ**一般ユーザー**でsystemdのユーザー サービスを作成します。
+
+```bash
+mkdir -p ~/.config/systemd/user
+cat > ~/.config/systemd/user/triggercmdagent.service <<'EOF'
+[Unit]
+Description=TRIGGERcmd agent
+
+[Service]
+ExecStart=/usr/bin/triggercmdagent
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
+EOF
+systemctl --user daemon-reload
+systemctl --user enable --now triggercmdagent
+```
+
+これで、エージェントはログイン時に起動し、ログアウト時に停止します。ログアウト後も実行し続け、誰もログインしなくてもPiの起動時に起動するには、次を実行します。
+
+```bash
+sudo loginctl enable-linger $USER
+```
+
+`systemctl --user status triggercmdagent`で状態を確認し、`journalctl --user -u triggercmdagent`でログを表示します。無効にするには、`systemctl --user disable --now triggercmdagent`を実行します。
+
 ## バックグラウンド サービスのインストール
 
-バックグラウンド サービスは、ログアウト後もエージェントを実行し続けます。エージェントを**root**として実行するため、コマンドもrootとして実行されます。
+バックグラウンド サービスは、ログアウト後もエージェントを実行し続けます。エージェントを**root**として実行するため、コマンドもrootとして実行されます。コマンドを自分のユーザーとして実行するには、代わりに[ログイン時にエージェントを起動](#start-the-agent-when-you-log-in-optional)してください。
 
 **CTRL-C**でエージェントを停止してから、サービスをインストールします。
 

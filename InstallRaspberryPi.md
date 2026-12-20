@@ -40,9 +40,41 @@ triggercmdagent
 2. Copy your token from the [Instructions page](https://www.triggercmd.com/user/computer/create).
 3. Paste it when prompted in the terminal.
 
+## Start the Agent When You Log In (Optional)
+
+Instead of the background service below, you can start the agent as your own user each time you log in. Commands then run as you, not as root.
+
+Stop the agent with **CTRL-C**, then create a systemd user service as the same **regular user**:
+
+```bash
+mkdir -p ~/.config/systemd/user
+cat > ~/.config/systemd/user/triggercmdagent.service <<'EOF'
+[Unit]
+Description=TRIGGERcmd agent
+
+[Service]
+ExecStart=/usr/bin/triggercmdagent
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
+EOF
+systemctl --user daemon-reload
+systemctl --user enable --now triggercmdagent
+```
+
+The agent now starts when you log in, and stops when you log out. To keep it running after you log out, and start it when the Pi boots even if nobody logs in, run:
+
+```bash
+sudo loginctl enable-linger $USER
+```
+
+Check it with `systemctl --user status triggercmdagent`, and see its log with `journalctl --user -u triggercmdagent`. To turn it off, run `systemctl --user disable --now triggercmdagent`.
+
 ## Install the Background Service
 
-The background service keeps the agent running after you log out. It runs the agent as **root**, so commands run as root too.
+The background service keeps the agent running after you log out. It runs the agent as **root**, so commands run as root too. To run commands as your own user, [start the agent when you log in](#start-the-agent-when-you-log-in-optional) instead.
 
 Stop the agent with **CTRL-C**, then install the service:
 
