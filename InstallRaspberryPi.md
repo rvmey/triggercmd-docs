@@ -2,9 +2,9 @@
 
 ## Download
 
-* [DEB for Raspberry Pi (headless/ARM)](https://agents.triggercmd.com/triggercmdagent_1.0.1_all.deb)
+* [DEB for Raspberry Pi](https://agents.triggercmd.com/triggercmdagent_1.0.1_all.deb)
 
-This package works on all Raspberry Pi models. It is a headless (no GUI) agent.
+This package works on all Raspberry Pi models. It is a headless (no GUI) agent, and this link always downloads the latest version.
 
 ## Install
 
@@ -17,21 +17,23 @@ wget https://agents.triggercmd.com/triggercmdagent_1.0.1_all.deb
 sudo apt install ./triggercmdagent_1.0.1_all.deb
 ```
 
-## Install Node.js
+This also installs Raspberry Pi OS's Node.js package, which the agent needs.
 
-The agent requires Node.js 16 or newer. Install it if it's not already on your Pi:
+The agent needs Node.js 12 or newer. Check with `node --version`. Raspberry Pi OS Buster and older come with Node.js 10, so install a newer one from NodeSource:
 
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
 sudo apt install nodejs -y
 ```
 
+To check the download first, see [Check the Download](./InstallLinux.md#check-the-download-optional) on the Linux page.
+
 ## Set Up the Token
 
-Run the agent in console mode:
+Run the agent as a **regular user** (not root):
 
 ```bash
-node /usr/lib/triggercmdagent/resources/app/src/agent.js --console
+triggercmdagent
 ```
 
 1. Log into [triggercmd.com](https://www.triggercmd.com).
@@ -40,10 +42,12 @@ node /usr/lib/triggercmdagent/resources/app/src/agent.js --console
 
 ## Install the Background Service
 
-Stop the console agent with **CTRL-C**, then install the daemon:
+The background service keeps the agent running after you log out. It runs the agent as **root**, so commands run as root too.
+
+Stop the agent with **CTRL-C**, then install the service:
 
 ```bash
-sudo sh /usr/lib/triggercmdagent/resources/app/src/installdaemon.sh
+sudo sh /usr/share/triggercmdagent/app/src/installdaemon.sh
 ```
 
 ### Service Management
@@ -57,13 +61,17 @@ systemctl status triggercmdagent
 Remove the background service:
 
 ```bash
-sudo sh /usr/lib/triggercmdagent/resources/app/src/removedaemon.sh
+sudo sh /usr/share/triggercmdagent/app/src/removedaemon.sh
 ```
+
+## Docker
+
+On a 64-bit Raspberry Pi OS, you can run the agent in a container instead, with the `rvmey/triggercmdagent` image. See [Docker](./InstallLinux.md#docker) on the Linux page.
 
 ## Verify
 
 1. Log into [triggercmd.com](https://www.triggercmd.com).
-2. Click **View Triggers** — you should see your Raspberry Pi listed with some built-in commands.
+2. Click **View Triggers**. You should see your Raspberry Pi listed with some built-in commands.
 3. Click **Trigger** next to any command to test it.
 
 ## Next Steps

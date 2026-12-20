@@ -7,8 +7,8 @@
   * [Agente para Windows](https://agents.triggercmd.com/TRIGGERcmdAgentSetup.exe)
   * [Agente para Mac](https://agents.triggercmd.com/TRIGGERcmdAgent.dmg)
   * [Agente para Linux RPM para Redhat](https://agents.triggercmd.com/triggercmdagent-1.0.1.x86_64.rpm)
-  * [Agente para Linux DEB para Ubuntu](https://agents.triggercmd.com/triggercmdagent_1.0.1_amd64.deb)
-  * [Agente para Linux DEB para Raspberry Pi](https://agents.triggercmd.com/triggercmdagent_1.0.1_all.deb)
+  * [Agente para Linux DEB para Ubuntu](https://agents.triggercmd.com/triggercmdagent_1.0.1_amd64.deb) ([instruções](./pt/InstallLinux.md))
+  * [Agente para Linux DEB para Raspberry Pi](https://agents.triggercmd.com/triggercmdagent_1.0.1_all.deb) ([instruções](./pt/InstallRaspberryPi.md))
 
 * Quando o instalador do agente solicitar um token, copie-o da [página de Instruções](https://www.triggercmd.com/user/computer/create).  
 * Na sua conta TRIGGERcmd, clique em **Ver Triggers**, depois em **Trigger** para executar um dos comandos integrados.

@@ -2,14 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://docs.triggercmd.com/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://docs.triggercmd.com/llms.txt</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://docs.triggercmd.com/llms-full.txt</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://docs.triggercmd.com/API/ListCommands.md</loc>
@@ -61,7 +62,7 @@
   </url>
   <url>
     <loc>https://docs.triggercmd.com/MCPServer.md</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://docs.triggercmd.com/MSPowerAutomate.md</loc>
@@ -136,8 +137,14 @@
     <lastmod>2025-07-28</lastmod>
   </url>
   <url>
+    <loc>https://docs.triggercmd.com/de/InstallLinux.md</loc>
+  </url>
+  <url>
+    <loc>https://docs.triggercmd.com/de/InstallRaspberryPi.md</loc>
+  </url>
+  <url>
     <loc>https://docs.triggercmd.com/de/MCPServer.md</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://docs.triggercmd.com/de/MSPowerAutomate.md</loc>
@@ -220,8 +227,14 @@
     <lastmod>2023-08-26</lastmod>
   </url>
   <url>
+    <loc>https://docs.triggercmd.com/es/InstallLinux.md</loc>
+  </url>
+  <url>
+    <loc>https://docs.triggercmd.com/es/InstallRaspberryPi.md</loc>
+  </url>
+  <url>
     <loc>https://docs.triggercmd.com/es/MCPServer.md</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://docs.triggercmd.com/es/MSPowerAutomate.md</loc>
@@ -304,8 +317,14 @@
     <lastmod>2025-07-28</lastmod>
   </url>
   <url>
+    <loc>https://docs.triggercmd.com/fr/InstallLinux.md</loc>
+  </url>
+  <url>
+    <loc>https://docs.triggercmd.com/fr/InstallRaspberryPi.md</loc>
+  </url>
+  <url>
     <loc>https://docs.triggercmd.com/fr/MCPServer.md</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://docs.triggercmd.com/fr/MSPowerAutomate.md</loc>
@@ -384,8 +403,14 @@
     <lastmod>2025-07-28</lastmod>
   </url>
   <url>
+    <loc>https://docs.triggercmd.com/it/InstallLinux.md</loc>
+  </url>
+  <url>
+    <loc>https://docs.triggercmd.com/it/InstallRaspberryPi.md</loc>
+  </url>
+  <url>
     <loc>https://docs.triggercmd.com/it/MCPServer.md</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://docs.triggercmd.com/it/MSPowerAutomate.md</loc>
@@ -460,8 +485,14 @@
     <lastmod>2025-07-28</lastmod>
   </url>
   <url>
+    <loc>https://docs.triggercmd.com/jp/InstallLinux.md</loc>
+  </url>
+  <url>
+    <loc>https://docs.triggercmd.com/jp/InstallRaspberryPi.md</loc>
+  </url>
+  <url>
     <loc>https://docs.triggercmd.com/jp/MCPServer.md</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://docs.triggercmd.com/jp/MSPowerAutomate.md</loc>
@@ -540,8 +571,14 @@
     <lastmod>2023-09-10</lastmod>
   </url>
   <url>
+    <loc>https://docs.triggercmd.com/pt/InstallLinux.md</loc>
+  </url>
+  <url>
+    <loc>https://docs.triggercmd.com/pt/InstallRaspberryPi.md</loc>
+  </url>
+  <url>
     <loc>https://docs.triggercmd.com/pt/MCPServer.md</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://docs.triggercmd.com/pt/MSPowerAutomate.md</loc>

@@ -1,6 +1,11 @@
 * [Startseite](./de/README.md)
 * [Schnellstart](./de/QuickStart.md)
 
+* Installation
+  * [Windows](de/InstallWindows.md)
+  * [Mac](de/InstallMac.md)
+  * [Linux (Ubuntu/Debian/Red Hat)](./de/InstallLinux.md)
+  * [Raspberry Pi](./de/InstallRaspberryPi.md)
 * [Computer](./de/Computers.md)
 * [Befehle](./de/Commands.md)
 * [Befehl auslösen](./de/TriggerCommands.md)

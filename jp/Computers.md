@@ -17,5 +17,5 @@ TRIGGERcmdアカウントにコンピューターを追加するには、TRIGGER
   * [Windowsエージェント](https://agents.triggercmd.com/TRIGGERcmdAgentSetup.exe)
   * [Macエージェント](https://agents.triggercmd.com/TRIGGERcmdAgent.dmg)
   * [Linuxエージェント RPM（Redhat用）](https://agents.triggercmd.com/triggercmdagent-1.0.1.x86_64.rpm)
-  * [Linuxエージェント DEB（Ubuntu用）](https://agents.triggercmd.com/triggercmdagent_1.0.1_amd64.deb) ([手順](https://www.triggercmd.com/forum/topic/11/ubuntu-linux-agent-instructions))
-  * [Linuxエージェント DEB（Raspberry Pi用）](https://agents.triggercmd.com/triggercmdagent_1.0.1_all.deb) ([手順](https://www.triggercmd.com/forum/topic/12/raspberry-pi-setup))
+  * [Linuxエージェント DEB（Ubuntu用）](https://agents.triggercmd.com/triggercmdagent_1.0.1_amd64.deb) ([手順](./jp/InstallLinux.md))
+  * [Linuxエージェント DEB（Raspberry Pi用）](https://agents.triggercmd.com/triggercmdagent_1.0.1_all.deb) ([手順](./jp/InstallRaspberryPi.md))

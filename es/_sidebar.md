@@ -2,6 +2,11 @@
 
 * [Inicio rápido](./es/QuickStart.md)
 
+* Instalación
+  * [Windows](es/InstallWindows.md)
+  * [Mac](es/InstallMac.md)
+  * [Linux (Ubuntu/Debian/Red Hat)](./es/InstallLinux.md)
+  * [Raspberry Pi](./es/InstallRaspberryPi.md)
 * [Ordenadores](./es/Computers.md)
 * [Comandos](./es/Commands.md)
 * [Activar un comando](./es/TriggerCommands.md)

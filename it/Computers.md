@@ -19,5 +19,5 @@ Copia il token dalla [pagina delle istruzioni](https://www.triggercmd.com/user/c
   * [Agente Windows](https://agents.triggercmd.com/TRIGGERcmdAgentSetup.exe)
   * [Agente Mac](https://agents.triggercmd.com/TRIGGERcmdAgent.dmg)
   * [Agente Linux RPM per Redhat](https://agents.triggercmd.com/triggercmdagent-1.0.1.x86_64.rpm)
-  * [Agente Linux DEB per Ubuntu](https://agents.triggercmd.com/triggercmdagent_1.0.1_amd64.deb) ([istruzioni](https://www.triggercmd.com/forum/topic/11/ubuntu-linux-agent-instructions))
-  * [Agente Linux DEB per Raspberry Pi](https://agents.triggercmd.com/triggercmdagent_1.0.1_all.deb) ([istruzioni](https://www.triggercmd.com/forum/topic/12/raspberry-pi-setup))
+  * [Agente Linux DEB per Ubuntu](https://agents.triggercmd.com/triggercmdagent_1.0.1_amd64.deb) ([istruzioni](./it/InstallLinux.md))
+  * [Agente Linux DEB per Raspberry Pi](https://agents.triggercmd.com/triggercmdagent_1.0.1_all.deb) ([istruzioni](./it/InstallRaspberryPi.md))
