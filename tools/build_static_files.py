@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Regenerate llms-full.txt and sitemap.xml for docs.triggercmd.com.
 
-Run from the repo root after changing any docs page:
+The "Deploy docs" workflow (.github/workflows/pages.yml) runs this on every push to master,
+before publishing the site, so there is no need to run it by hand. To preview the output
+locally, run it from the repo root:
 
     python3 tools/build_static_files.py
 

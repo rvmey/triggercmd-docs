@@ -1,0 +1,48 @@
+# Publishes docs.triggercmd.com on every push to master.
+# It regenerates llms-full.txt and sitemap.xml with tools/build_static_files.py first, so they always match the
+# pages, then deploys the repo to GitHub Pages. The repo's Pages source must be set to "GitHub Actions".
+name: Deploy docs
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a running deployment finish; a newer push deploys after it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # build_static_files.py takes each page's sitemap date from its last commit, so it needs the full history.
+          fetch-depth: 0
+
+      - name: Regenerate llms-full.txt and sitemap.xml
+        run: python3 tools/build_static_files.py
+
+      - uses: actions/configure-pages@v6
+
+      # Hidden files, .git and .github are left out, as GitHub Pages did before.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
