@@ -58,9 +58,12 @@ NAME:
     --list, -l                  List your commands
     --listpanels, -L            List your panels
     --pair                      Login using a pair code
+    --tui                       Launch interactive text user interface
     --help, -h                  show help
     --version, -v               print the version
 ```
+
+Run `tcmd --tui` to launch an interactive text user interface instead of passing options on the command line.
 
 ## Source code
 
